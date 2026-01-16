@@ -1,0 +1,27 @@
+{
+  "name": "gitactive-by-sla",
+  "version": "1.0.0",
+  "description": "gitActive by SLA - Visualize commit history by developer in Azure DevOps",
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production",
+    "package": "tfx extension create --manifest-globs vss-extension.json"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/react": "^18.0.0",
+    "tfx-cli": "^0.23.1",
+    "ts-loader": "^9.0.0",
+    "typescript": "^5.0.0",
+    "webpack": "^5.0.0",
+    "webpack-cli": "^5.0.0"
+  },
+  "dependencies": {
+    "azure-devops-extension-api": "^1.0.0",
+    "azure-devops-extension-sdk": "^3.0.0",
+    "date-fns": "^2.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "recharts": "^2.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 1,
+  "id": "commit-graph-sla-dev",
+  "version": "1.0.0",
+  "name": "gitActive by SLA",
+  "description": "gitActive by SLA - Visualize commit history as graphs filtered by developer in Azure DevOps",
+  "publisher": "SLA Professionals, LLC",
+  "categories": ["Azure Repos"],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "content": {
+    "details": {
+      "path": "README.md"
+    }
+  },
+  "contributions": [
+    {
+      "id": "commit-graph-hub",
+      "type": "ms.vss-web.hub",
+      "targets": [
+        "ms.vss-code-web.code-hub-group"
+      ],
+      "properties": {
+        "name": "Commit Graphs",
+        "order": 50,
+        "uri": "dist/CommitGraphHub.html"
+      }
+    }
+  ],
+  "scopes": [
+    "vso.code",
+    "vso.identity"
+  ],
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/yourrepo"
+  }
+}
