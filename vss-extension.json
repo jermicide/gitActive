@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "gitActive by SLA",
   "description": "gitActive by SLA - Visualize commit history as graphs filtered by developer in Azure DevOps",
-  "publisher": "SLA Professionals",
+  "publisher": "SLAProfessionals",
   "categories": ["Azure Repos"],
   "targets": [
     {
