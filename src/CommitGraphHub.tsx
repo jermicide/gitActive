@@ -1,7 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { GitRestClient } from 'azure-devops-extension-api/Git';
-import { getClient } from 'azure-devops-extension-api';
+
+let getClient: any;
+let GitRestClient: any;
+
+try {
+  const api = require('azure-devops-extension-api');
+  getClient = api.getClient;
+  
+  try {
+    const gitApi = require('azure-devops-extension-api/Git');
+    GitRestClient = gitApi.GitRestClient;
+  } catch (gitErr) {
+    console.warn('GitRestClient not available');
+  }
+} catch (e) {
+  console.warn('Azure DevOps SDK not available, using mock if available');
+  getClient = (window as any).mockGetClient;
+}
 
 interface CommitData {
   date: string;
@@ -26,14 +42,26 @@ const CommitGraphHub: React.FC = () => {
   const fetchCommitData = async () => {
     try {
       setLoading(true);
+      console.log('fetchCommitData started');
+      
+      if (!getClient) {
+        setError('Git client not available. Ensure you are running in Azure DevOps or have mocked the client.');
+        setLoading(false);
+        return;
+      }
+
       const gitClient = getClient(GitRestClient);
+      console.log('gitClient obtained:', gitClient);
       
       // Get the project context
       const projectId = (window as any).__INITIAL_PROPS__?.projectId;
       const repositoryId = (window as any).__INITIAL_PROPS__?.repositoryId;
+      
+      console.log('Context:', { projectId, repositoryId });
 
       if (!projectId || !repositoryId) {
         setError('Unable to determine project or repository');
+        setLoading(false);
         return;
       }
 
@@ -53,7 +81,7 @@ const CommitGraphHub: React.FC = () => {
       const commitsByDeveloper: DeveloperCommits = {};
       const developerNames: string[] = [];
 
-      commitList.forEach(commit => {
+      commitList.forEach((commit: any) => {
         const author = commit.author?.name || 'Unknown';
         const date = new Date(commit.author?.date || new Date()).toISOString().split('T')[0];
 
