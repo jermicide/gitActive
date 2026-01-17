@@ -1,6 +1,6 @@
 {
   "name": "gitactive-by-sla",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "gitActive by SLA - Visualize commit history by developer in Azure DevOps",
   "scripts": {
     "dev": "webpack --mode development --watch",
