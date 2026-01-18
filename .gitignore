@@ -1,1 +1,17 @@
-dist/CommitGraphHub.d.ts
+dist/
+node_modules/
+
+# Azure DevOps extension package artifacts
+*.vsix
+
+# IDE settings
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript build info
+*.tsbuildinfo

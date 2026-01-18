@@ -1,0 +1,98 @@
+.team-activity-widget {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.widget-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #323130;
+}
+
+.widget-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.widget-controls button {
+  padding: 4px 12px;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  font-size: 12px;
+  background: #ffffff;
+  color: #323130;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.widget-controls button:hover {
+  background: #f3f2f1;
+  border-color: #605e5c;
+}
+
+.widget-controls button.active {
+  background: #0078d4;
+  color: #ffffff;
+  border-color: #0078d4;
+}
+
+.widget-content {
+  flex: 1;
+  padding: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-summary {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edebe9;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.summary-item .label {
+  color: #605e5c;
+}
+
+.summary-item .value {
+  font-weight: 600;
+  color: #0078d4;
+  font-size: 16px;
+}
+
+.widget-loading,
+.widget-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #605e5c;
+}
+
+.widget-error {
+  color: #a4262c;
+}

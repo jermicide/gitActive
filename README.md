@@ -1,79 +1,129 @@
-# gitActive by SLA - Commit Graph by Developer
+# gitActive by SLA - Developer Productivity Insights
 
-A visualization plugin for Azure DevOps developed by SLA Professionals, LLC that displays commit history as interactive graphs, filterable by developer.
+**gitActive** is a comprehensive Azure DevOps extension that provides powerful analytics and insights into developer productivity, team performance, and code repository health. Track commits, pull requests, and team activity with beautiful, interactive dashboard widgets.
 
-## Features
+## 🎯 Features
 
-- **Line Graph Visualization**: View commit trends over time using interactive charts
-- **Developer Filtering**: Filter commits by individual developers or view all developers
-- **Real-time Data**: Fetches data from your Azure DevOps repositories
-- **Responsive Design**: Works on desktop and modern browsers
+### Dashboard Widgets
 
-## Installation
+#### gitActive: Commit Velocity
+- **Track commit trends over time** with customizable date ranges (7, 14, 30, or 90 days)
+- **Filter by individual developer** or view team-wide activity
+- **Interactive line charts** showing commit patterns and velocity
+- **Perfect for** identifying productivity trends and planning sprints
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+#### gitActive: Team Activity
+- **Top contributor rankings** based on commits, additions, or deletions
+- **Visual bar charts** showing relative team member contributions
+- **Team metrics** including total contributors and commit counts
+- **Perfect for** recognizing top performers and balancing workload
 
-2. Build the extension:
-   ```bash
-   npm run build
-   ```
+#### gitActive: Pull Request Statistics
+- **PR status distribution** with interactive pie charts
+- **Average time to merge** calculations
+- **Quick stats** for active, completed, and abandoned pull requests
+- **Perfect for** monitoring code review efficiency and bottlenecks
 
-3. Package the extension:
-   ```bash
-   npm run package
-   ```
+## 📦 Installation
 
-4. Upload to Azure DevOps Marketplace:
-   ```bash
-   tfx extension publish --manifest-globs vss-extension.json
-   ```
+### From Azure DevOps Marketplace
+1. Visit the [Azure DevOps Marketplace](https://marketplace.visualstudio.com/)
+2. Search for "gitActive by SLA"
+3. Click **Get it free** and select your Azure DevOps organization
+4. Add widgets to your dashboard from the widget catalog
 
-## Development
-
-To develop with watch mode:
-
+### Manual Installation
 ```bash
-npm run dev
+# Clone the repository
+git clone https://github.com/yourrepo/gitActive.git
+cd gitActive
+
+# Install dependencies
+npm install
+
+# Build the extension
+npm run build
+
+# Package for marketplace
+npm run package
+
+# The .vsix file will be created in the root directory
 ```
 
-## Architecture
+## 🚀 Development
 
-- **Frontend**: React with Recharts for visualization
-- **Data Source**: Azure DevOps REST API (Git client)
-- **Build Tool**: Webpack for bundling TypeScript/React
+### Prerequisites
+- Node.js 20+ and npm
+- Azure DevOps organization for testing
 
-## Permissions
+### Setup
+```bash
+npm install          # Install dependencies
+npm run dev          # Start watch mode for development
+npm run build        # Build for production
+npm run clean        # Clean dist directory
+npm run package      # Create .vsix package
+```
 
-This extension requires:
-- `vso.code`: Read access to repositories
-- `vso.identity`: Read access to user identities
+### Project Structure
+```
+gitActive/
+├── src/
+│   └── widgets/
+│       ├── CommitVelocity/    # Commit trend widget
+│       ├── TeamActivity/       # Team contributor widget
+│       └── PullRequestStats/   # PR statistics widget
+├── dist/                       # Built output
+├── img/                        # Widget icons and previews
+└── vss-extension.json          # Extension manifest
+```
 
-## Usage
+## 🎨 Widget Configuration
 
-1. Navigate to your project in Azure DevOps
-2. Go to the "Code" hub
-3. Select "Commit Graphs" tab
-4. Use the dropdown to filter by developer or view all
+All widgets are designed to work seamlessly with Azure DevOps dashboards:
 
-## Configuration
+- **Flexible sizing**: Multiple size options to fit your dashboard layout
+- **Auto-refresh**: Widgets automatically update with latest data
+- **Project-scoped**: Data filtered to the current project and repository
+- **Responsive design**: Optimized for all screen sizes
 
-The extension pulls commits from the default branch (main/master) for the last 90 days and groups them by developer and date.
+## 🔧 Technical Details
 
-## Future Enhancements
+### Built With
+- **React 18** - UI framework
+- **TypeScript 5** - Type-safe development
+- **Recharts 2** - Data visualization
+- **Azure DevOps SDK 4** - Extension API integration
+- **Webpack 5** - Module bundling
 
-- Branch selection
-- Custom date ranges
-- Export functionality
-- Performance metrics per developer
-- Commit message analysis
+### Permissions Required
+- `vso.code` - Read repository commits
+- `vso.code_status` - Read pull request status
+- `vso.identity` - Read user identity information
+- `vso.project` - Read project information
 
-## About SLA Professionals, LLC
+## 📊 Use Cases
 
-gitActive by SLA is developed and maintained by **SLA Professionals, LLC**, a team dedicated to providing powerful tools for Azure DevOps teams to track, analyze, and optimize their development workflows.
+- **Sprint Planning**: Analyze commit velocity to estimate team capacity
+- **Performance Reviews**: Track individual contributor metrics
+- **Process Improvement**: Identify PR review bottlenecks
+- **Team Health**: Monitor work distribution and collaboration patterns
+- **Retrospectives**: Visualize team activity over sprint cycles
 
-## Support
+## 🤝 About SLA Professionals, LLC
 
-For issues, feature requests, or questions about gitActive by SLA, please contact SLA Professionals, LLC.
+gitActive is developed and maintained by **SLA Professionals, LLC**, dedicated to providing powerful tools for Azure DevOps teams to track, analyze, and optimize their development workflows.
+
+## 📄 License
+
+Copyright © 2026 SLA Professionals, LLC. All rights reserved.
+
+## 🐛 Support
+
+For issues, feature requests, or questions:
+- Open an issue on [GitHub](https://github.com/yourrepo/gitActive/issues)
+- Contact SLA Professionals, LLC
+
+---
+
+**gitActive by SLA** - Empowering teams with actionable insights 🚀
